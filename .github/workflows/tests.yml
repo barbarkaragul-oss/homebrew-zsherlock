@@ -1,0 +1,52 @@
+# For each change: on every kind of system that the formula supports, audit it, install
+# zsherlock with it, run its test, and check the build provenance of the archive it got.
+name: Test the formula
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Apple silicon, Intel Mac, Linux on x86_64 and on arm64.
+        runner: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      HOMEBREW_NO_ANALYTICS: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      FORMULA: barbarkaragul-oss/zsherlock/zsherlock
+    steps:
+      - name: Set up Homebrew and this tap
+        # It also checks this repository out as the tap barbarkaragul-oss/zsherlock.
+        uses: Homebrew/actions/setup-homebrew@10669e71e42bc61dc512fc78f7e9ef0b089d5e09 # main on 2 Dec 2026
+        with:
+          stable: true
+
+      - name: Audit the formula
+        run: brew audit --strict "$FORMULA"
+
+      - name: Install zsherlock
+        run: brew install "$FORMULA"
+
+      - name: Run the formula's test
+        run: brew test "$FORMULA"
+
+      - name: Check the build provenance of the archive Homebrew downloaded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive=$(brew --cache "$FORMULA")
+          version=$(brew info --json=v2 "$FORMULA" | jq -r '.formulae[0].versions.stable')
+          echo "Checking $archive, version $version"
+          gh attestation verify "$archive" -R barbarkaragul-oss/zsherlock \
+            --signer-workflow barbarkaragul-oss/zsherlock/.github/workflows/build.yml \
+            --source-ref "refs/tags/v$version" --deny-self-hosted-runners
