@@ -4,7 +4,6 @@
 class Zsherlock < Formula
   desc "Static analysis and lint tool for shell scripts, with zsh support"
   homepage "https://github.com/barbarkaragul-oss/zsherlock"
-  version "0.4.0"
   license "GPL-3.0-or-later"
 
   on_macos do
