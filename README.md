@@ -14,7 +14,7 @@ Each release archive also has a signed build provenance statement. With the
 
     gh attestation verify "$(brew --cache zsherlock)" -R barbarkaragul-oss/zsherlock \
         --signer-workflow barbarkaragul-oss/zsherlock/.github/workflows/build.yml \
-        --source-ref refs/tags/v1.0.0 --deny-self-hosted-runners
+        --source-ref refs/tags/v1.0.1 --deny-self-hosted-runners
 
 For each change, the workflow in `.github/workflows/tests.yml` does the same on all four
 kinds of system, after it audits the formula, installs zsherlock with it and runs its test.
