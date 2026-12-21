@@ -8,23 +8,23 @@ class Zsherlock < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.1.0/zsherlock-v1.1.0.darwin.aarch64.tar.xz"
-      sha256 "cb5e7a23a543ebaf6a2f9c40eee0a6b96b5bc255e563fcfe52e69f54629bf97a"
+      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.2.0/zsherlock-v1.2.0.darwin.aarch64.tar.xz"
+      sha256 "5e407f658d35229e4c83097a7169b12396faa82699542f3b8a1ac1e0e7451905"
     end
     on_intel do
-      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.1.0/zsherlock-v1.1.0.darwin.x86_64.tar.xz"
-      sha256 "a9e7d78dc675729eb56eed0445d06432e6e2fabdd3d67f04ac17df7c191ca5b7"
+      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.2.0/zsherlock-v1.2.0.darwin.x86_64.tar.xz"
+      sha256 "5b986132565f23b7244b9dd1fba76152e7763247668223c9cd6a1f4cdd1210bd"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.1.0/zsherlock-v1.1.0.linux.aarch64.tar.xz"
-      sha256 "c79b30e601b2eaa25ee0a1f2fc462ab4d61279042de868dbdb76850a62eb9909"
+      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.2.0/zsherlock-v1.2.0.linux.aarch64.tar.xz"
+      sha256 "b57a09b9fa5fd340ce51db04d91e97856d093f23ed849a7891594a1f32607627"
     end
     on_intel do
-      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.1.0/zsherlock-v1.1.0.linux.x86_64.tar.xz"
-      sha256 "a0840ce621769d946a2587e11ae342b3fd4aca90b84b15082bd385939ebf59ac"
+      url "https://github.com/barbarkaragul-oss/zsherlock/releases/download/v1.2.0/zsherlock-v1.2.0.linux.x86_64.tar.xz"
+      sha256 "df89ea04b4caf7e07bc4973fbbd5cf6902be02b53e40e7d489cab257cbf2609b"
     end
   end
 
